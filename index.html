@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>ModerateAI Sentinel</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<header class="header">
+  <div class="identity"><div class="cube">M</div><div><h1 data-i18n="title">ModerateAI Sentinel</h1><p data-i18n="subtitle">AI content moderation, risk scoring and safety review.</p></div></div>
+  <div class="user"><div class="avatar">MV</div><div><strong id="profileName">Marcos Vinicius</strong><span id="profileRole">Content Safety Reviewer</span></div></div>
+</header>
+<div class="layout">
+  <aside class="menu">
+    <button class="active" data-view="dashboard" data-i18n="dashboard">Dashboard</button>
+    <button data-view="review" data-i18n="review">Review</button>
+    <button data-view="queue" data-i18n="queue">Queue</button>
+    <button data-view="analytics" data-i18n="analytics">Analytics</button>
+    <button data-view="settings" data-i18n="settings">Settings</button>
+  </aside>
+  <main>
+    <section id="dashboard" class="view active"><div class="metrics"><article><span data-i18n="reviews">Reviews</span><strong id="total">0</strong></article><article><span data-i18n="approved">Approved</span><strong id="approved">0</strong></article><article><span data-i18n="flagged">Flagged</span><strong id="flagged">0</strong></article><article><span data-i18n="avgRisk">Avg Risk</span><strong id="avgRisk">0</strong></article></div><div class="two"><section class="panel"><h2 data-i18n="recent">Recent Reviews</h2><div id="recentList"></div></section><section class="panel"><h2 data-i18n="decisionChart">Decision Chart</h2><canvas id="decisionChart" width="520" height="300"></canvas></section></div></section>
+    <section id="review" class="view"><section class="panel"><h2 data-i18n="reviewContent">Review Content</h2><textarea id="contentText" rows="8" data-i18n-placeholder="contentPlaceholder" placeholder="Paste content..."></textarea><div class="three"><div><label data-i18n="category">Category</label><select id="category"></select></div><div><label data-i18n="decision">Decision</label><select id="decision"></select></div><div><label data-i18n="risk">Risk</label><input id="risk" type="number" min="0" max="100" value="25"/></div></div><label data-i18n="notes">Notes</label><textarea id="notes" rows="4" data-i18n-placeholder="notesPlaceholder" placeholder="Moderator notes..."></textarea><div class="actions"><button id="autoAnalyze" class="secondary" data-i18n="autoAnalyze">Auto Analyze</button><button id="saveReview" class="primary" data-i18n="saveReview">Save Review</button></div></section></section>
+    <section id="queue" class="view"><section class="panel"><h2 data-i18n="queue">Queue</h2><div id="queueList"></div></section></section>
+    <section id="analytics" class="view"><div class="two"><section class="panel"><h2 data-i18n="categoryChart">Category Chart</h2><canvas id="categoryChart" width="520" height="300"></canvas></section><section class="panel"><h2 data-i18n="decisionChart">Decision Chart</h2><canvas id="decisionChart2" width="520" height="300"></canvas></section></div></section>
+    <section id="settings" class="view"><div class="two"><section class="panel"><h2 data-i18n="settings">Settings</h2><label data-i18n="language">Language</label><select id="languageSelect"><option value="en">English</option><option value="pt">Português</option></select><label data-i18n="theme">Theme</label><select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select><button id="exportJson" class="secondary" data-i18n="exportJson">Export JSON</button><button id="clearData" class="danger" data-i18n="clearData">Clear Data</button></section><section class="panel"><h2 data-i18n="profile">User Profile</h2><label data-i18n="name">Name</label><input id="settingsName"/><label data-i18n="role">Role</label><input id="settingsRole"/><button id="saveProfile" class="primary" data-i18n="saveProfile">Save Profile</button></section></div></section>
+  </main>
+</div>
+<script src="script.js"></script></body></html>
